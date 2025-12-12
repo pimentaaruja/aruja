@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="disconnectedGrad" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FF6B6B;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#CC0000;stop-opacity:1" />
+    </radialGradient>
+  </defs>
+  
+  <!-- Outer glow circle -->
+  <circle cx="32" cy="32" r="28" fill="none" stroke="#FF6B6B" stroke-width="1" opacity="0.4"/>
+  
+  <!-- Main circle -->
+  <circle cx="32" cy="32" r="24" fill="url(#disconnectedGrad)" stroke="#FFD700" stroke-width="2"/>
+  
+  <!-- Inner circle -->
+  <circle cx="32" cy="32" r="18" fill="none" stroke="#FFFFFF" stroke-width="2" opacity="0.3"/>
+  
+  <!-- X mark -->
+  <g stroke="#FFFFFF" stroke-width="3" fill="none" stroke-linecap="round">
+    <line x1="24" y1="24" x2="40" y2="40"/>
+    <line x1="40" y1="24" x2="24" y2="40"/>
+  </g>
+</svg>

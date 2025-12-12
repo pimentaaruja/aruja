@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="refreshGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <circle cx="32" cy="32" r="30" fill="#1e3a5f" opacity="0.3"/>
+  
+  <!-- Circular refresh arrow -->
+  <g stroke="url(#refreshGrad)" stroke-width="2.5" fill="none" stroke-linecap="round">
+    <!-- Top half of circular arrow -->
+    <path d="M 18 32 A 14 14 0 0 1 46 32"/>
+    
+    <!-- Arrow head (right) -->
+    <polyline points="46,32 42,26 44,38"/>
+  </g>
+  
+  <!-- Bottom arrow (for full refresh cycle) -->
+  <g stroke="url(#refreshGrad)" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6">
+    <path d="M 46 32 A 14 14 0 0 1 18 32"/>
+    <polyline points="18,32 22,38 20,26"/>
+  </g>
+</svg>

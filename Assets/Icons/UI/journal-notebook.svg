@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="journalGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <circle cx="32" cy="32" r="30" fill="#1e3a5f" opacity="0.3"/>
+  
+  <!-- Notebook cover -->
+  <rect x="14" y="16" width="36" height="32" rx="2" fill="url(#journalGrad)" opacity="0.8" stroke="#FFD700" stroke-width="1.5"/>
+  
+  <!-- Binding spine -->
+  <line x1="32" y1="16" x2="32" y2="48" stroke="#FFD700" stroke-width="2" opacity="0.9"/>
+  
+  <!-- Lines for pages -->
+  <line x1="20" y1="24" x2="28" y2="24" stroke="#808080" stroke-width="1" opacity="0.6"/>
+  <line x1="20" y1="30" x2="28" y2="30" stroke="#808080" stroke-width="1" opacity="0.6"/>
+  <line x1="20" y1="36" x2="28" y2="36" stroke="#808080" stroke-width="1" opacity="0.6"/>
+  <line x1="20" y1="42" x2="26" y2="42" stroke="#808080" stroke-width="1" opacity="0.6"/>
+  
+  <!-- Right page decoration -->
+  <circle cx="44" cy="26" r="3" fill="#FFD700" opacity="0.6"/>
+  <rect x="36" y="32" width="14" height="2" fill="#FFD700" opacity="0.4"/>
+</svg>

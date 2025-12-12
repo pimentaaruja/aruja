@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080">
+  <defs>
+    <filter id="acrylic-blur">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="0.5" />
+    </filter>
+    
+    <!-- Acrylic/Glassmorphism background gradient -->
+    <linearGradient id="acrylicGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <!-- Base dark background -->
+      <stop offset="0%" style="stop-color:#0f1419;stop-opacity:1" />
+      <stop offset="25%" style="stop-color:#1a1e2e;stop-opacity:0.95" />
+      <stop offset="50%" style="stop-color:#2d1b69;stop-opacity:0.9" />
+      <stop offset="75%" style="stop-color:#1a2644;stop-opacity:0.95" />
+      <stop offset="100%" style="stop-color:#0f1419;stop-opacity:1" />
+    </linearGradient>
+    
+    <!-- Gold accent gradient -->
+    <radialGradient id="goldAccent" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:0.15" />
+      <stop offset="100%" style="stop-color:#FFD700;stop-opacity:0" />
+    </radialGradient>
+    
+    <!-- Overlay pattern -->
+    <pattern id="noisePattern" x="0" y="0" width="200" height="200" patternUnits="userSpaceOnUse">
+      <rect width="200" height="200" fill="url(#acrylicGradient)"/>
+      <circle cx="100" cy="100" r="80" fill="url(#goldAccent)" opacity="0.3"/>
+    </pattern>
+  </defs>
+  
+  <!-- Main acrylic background -->
+  <rect width="1920" height="1080" fill="url(#acrylicGradient)"/>
+  
+  <!-- Overlay pattern -->
+  <rect width="1920" height="1080" fill="url(#noisePattern)" opacity="0.5"/>
+  
+  <!-- Subtle noise texture -->
+  <rect width="1920" height="1080" fill="white" opacity="0.02"/>
+  
+  <!-- Top-left gold accent -->
+  <circle cx="100" cy="100" r="300" fill="url(#goldAccent)" opacity="0.4"/>
+  
+  <!-- Bottom-right gold accent -->
+  <circle cx="1820" cy="980" r="250" fill="url(#goldAccent)" opacity="0.3"/>
+  
+  <!-- Center glow -->
+  <circle cx="960" cy="540" r="400" fill="url(#goldAccent)" opacity="0.2"/>
+  
+  <!-- Glass reflection effect -->
+  <path d="M 0 0 L 200 0 L 0 200 Z" fill="white" opacity="0.05"/>
+  
+  <!-- Bottom glass reflection -->
+  <path d="M 1920 1080 L 1720 1080 L 1920 880 Z" fill="white" opacity="0.05"/>
+</svg>

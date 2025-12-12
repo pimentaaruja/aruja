@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="warningGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF8C00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Warning triangle -->
+  <polygon points="32,8 52,48 12,48" fill="url(#warningGrad)" stroke="#FFD700" stroke-width="2"/>
+  
+  <!-- Inner highlight -->
+  <polygon points="32,14 48,44 16,44" fill="#FFFFFF" opacity="0.1"/>
+  
+  <!-- Exclamation mark -->
+  <g fill="#1a1a2e">
+    <!-- Dot -->
+    <circle cx="32" cy="38" r="2.5"/>
+    <!-- Line -->
+    <rect x="30.5" y="18" width="3" height="16" rx="1.5"/>
+  </g>
+</svg>
