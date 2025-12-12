@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="corrGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFA500;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <circle cx="32" cy="32" r="30" fill="#1e3a5f" opacity="0.3"/>
+  
+  <!-- Two correlated trend lines -->
+  <g stroke="url(#corrGrad)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Line 1 (uptrend) -->
+    <polyline points="14,42 22,34 28,38 36,28"/>
+    
+    <!-- Line 2 (uptrend, offset) -->
+    <polyline points="28,50 36,42 42,46 50,36"/>
+  </g>
+  
+  <!-- Connecting arrows -->
+  <g stroke="#FFD700" stroke-width="1.5" fill="none" stroke-linecap="round">
+    <line x1="22" y1="34" x2="22" y2="42" opacity="0.5"/>
+    <line x1="36" y1="28" x2="36" y2="36" opacity="0.5"/>
+  </g>
+</svg>

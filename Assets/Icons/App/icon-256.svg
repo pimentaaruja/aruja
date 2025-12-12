@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Background with glassmorphic effect -->
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFE55C;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FFA500;stop-opacity:1" />
+    </linearGradient>
+    <filter id="glassmorphic">
+      <feGaussianBlur in="SourceGraphic" stdDeviation="2" />
+    </filter>
+  </defs>
+  
+  <!-- Dark rounded background -->
+  <rect width="256" height="256" fill="#1a1a2e" rx="60"/>
+  
+  <!-- Gold bar/ingot shape with glassmorphic styling -->
+  <g filter="url(#glassmorphic)">
+    <!-- Main ingot body -->
+    <path d="M 80 100 L 176 100 L 196 156 L 60 156 Z" fill="url(#goldGradient)" stroke="#FFE55C" stroke-width="2"/>
+    
+    <!-- Highlight for glossy effect -->
+    <path d="M 85 108 L 145 108 L 165 140 L 75 140 Z" fill="#FFFFFF" opacity="0.3"/>
+    
+    <!-- Shadow for depth -->
+    <path d="M 80 150 L 176 150 L 186 155 L 70 155 Z" fill="#1a1a2e" opacity="0.4"/>
+  </g>
+  
+  <!-- Accent lines for premium feel -->
+  <line x1="100" y1="85" x2="156" y2="85" stroke="#FFD700" stroke-width="2" opacity="0.8"/>
+  <line x1="90" y1="170" x2="166" y2="170" stroke="#FFD700" stroke-width="2" opacity="0.6"/>
+  
+  <!-- Corner accents -->
+  <circle cx="60" cy="60" r="3" fill="#FFD700" opacity="0.8"/>
+  <circle cx="196" cy="60" r="3" fill="#FFD700" opacity="0.8"/>
+</svg>

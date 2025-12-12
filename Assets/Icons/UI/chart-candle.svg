@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- Background -->
+  <circle cx="32" cy="32" r="30" fill="#1e3a5f" opacity="0.3"/>
+  
+  <!-- Candlestick pattern -->
+  <g stroke="#FFD700" stroke-width="2" fill="none">
+    <!-- Wicks -->
+    <line x1="20" y1="12" x2="20" y2="52"/>
+    <line x1="32" y1="18" x2="32" y2="50"/>
+    <line x1="44" y1="16" x2="44" y2="48"/>
+  </g>
+  
+  <!-- Candle bodies -->
+  <!-- Down candle (red) -->
+  <rect x="16" y="24" width="8" height="16" fill="#FF6B6B" opacity="0.8"/>
+  
+  <!-- Neutral candle (gray) -->
+  <rect x="28" y="28" width="8" height="14" fill="#808080" opacity="0.8"/>
+  
+  <!-- Up candle (gold) -->
+  <rect x="40" y="22" width="8" height="18" fill="#FFD700" opacity="0.9"/>
+  
+  <!-- Gold accents -->
+  <circle cx="32" cy="32" r="1.5" fill="#FFD700"/>
+</svg>

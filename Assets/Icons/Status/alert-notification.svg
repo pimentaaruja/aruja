@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="alertGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#FFD700;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#FF6B6B;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Bell body -->
+  <path d="M 20 28 Q 20 20 28 18 Q 36 20 36 28 Q 36 36 28 38 Q 20 36 20 28" 
+        fill="url(#alertGrad)" stroke="#FFD700" stroke-width="1.5"/>
+  
+  <!-- Bell clapper -->
+  <ellipse cx="28" cy="42" rx="3" ry="4" fill="#FFD700"/>
+  
+  <!-- Notification dot -->
+  <circle cx="40" cy="18" r="6" fill="#FF6B6B" stroke="#FFD700" stroke-width="1.5"/>
+  <text x="40" y="22" text-anchor="middle" fill="#FFFFFF" font-size="9" font-weight="bold">!</text>
+  
+  <!-- Alert wave lines -->
+  <g stroke="#FFD700" stroke-width="1.5" fill="none" opacity="0.6">
+    <path d="M 10 28 Q 12 30 14 28"/>
+    <path d="M 8 32 Q 12 36 16 32"/>
+  </g>
+</svg>
