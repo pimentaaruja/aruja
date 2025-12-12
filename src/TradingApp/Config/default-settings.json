@@ -1,0 +1,23 @@
+{
+  "autoStart": false,
+  "minimizeToTray": true,
+  "checkUpdatesOnStartup": true,
+  "playSounds": true,
+  "tradingMode": "Test",
+  "telegramChannelUrl": "https://t.me/your_channel",
+  "mt5ConnectionString": "tcp://localhost:5555",
+  "selectedMT5Connector": 0,
+  "primaryColor": "#0078D4",
+  "accentColor": "#106EBE",
+  "useGradients": false,
+  "gradientStartColor": "#0078D4",
+  "gradientEndColor": "#00BCF2",
+  "themeName": "Light",
+  "enableNotificationSounds": true,
+  "signalSoundFile": "chime.wav",
+  "enableConfetti": true,
+  "autoBackup": true,
+  "backupLocation": "%USERPROFILE%\\Documents\\TradingApp\\Backups",
+  "updateChannel": "Stable",
+  "updateFrequency": "OnStartup"
+}

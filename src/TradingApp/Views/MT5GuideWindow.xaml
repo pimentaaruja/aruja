@@ -1,0 +1,78 @@
+<Window x:Class="TradingApp.Views.MT5GuideWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="MT5 Setup Guide" 
+        Height="550" 
+        Width="700"
+        WindowStartupLocation="CenterOwner">
+    
+    <Grid>
+        <ScrollViewer VerticalScrollBarVisibility="Auto">
+            <StackPanel Margin="20">
+                <TextBlock Text="MT5 Setup Guide" FontSize="24" FontWeight="Bold" Margin="0,0,0,20"/>
+                
+                <TextBlock Text="Step 1: Install ZeroMQ Library" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,20">
+                    Download and install the ZeroMQ library for MT5. Copy the ZeroMQ.mqh file to your MT5/MQL5/Include directory.
+                </TextBlock>
+
+                <TextBlock Text="Step 2: Copy Bridge Files" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    Copy all files from the MT5Bridge folder to your MT5 installation:
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="20,0,0,10" FontFamily="Consolas">
+                    • TradingBridge.ex5 → MT5/MQL5/Experts/
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="20,0,0,20" FontFamily="Consolas">
+                    • ZeroMQ libraries → MT5/MQL5/Libraries/
+                </TextBlock>
+
+                <TextBlock Text="Step 3: Configure MT5" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    1. Open MT5 and go to Tools → Options → Expert Advisors
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    2. Enable "Allow automated trading"
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    3. Enable "Allow DLL imports"
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,20">
+                    4. Enable "Allow WebRequest for listed URLs" and add your server URLs
+                </TextBlock>
+
+                <TextBlock Text="Step 4: Load the Bridge Expert Advisor" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    1. In MT5, open the Navigator panel (Ctrl+N)
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    2. Expand Expert Advisors and find "TradingBridge"
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,20">
+                    3. Drag it onto any chart window
+                </TextBlock>
+
+                <TextBlock Text="Step 5: Test Connection" FontSize="16" FontWeight="Bold" Margin="0,0,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    Go to Settings → MT5 Connection and click "Test Connection". You should see a success message.
+                </TextBlock>
+
+                <TextBlock Text="Troubleshooting" FontSize="16" FontWeight="Bold" Margin="0,20,0,10"/>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    • Make sure MT5 is running and the Expert Advisor is active (green smiley face in the top right)
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    • Check the MT5 Experts tab for any error messages
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                    • Verify that your firewall isn't blocking the connection
+                </TextBlock>
+                <TextBlock TextWrapping="Wrap" Margin="0,0,0,20">
+                    • Try changing the port in both MT5 and this application's settings
+                </TextBlock>
+
+                <Button Content="Close" Click="Close_Click" Width="100" HorizontalAlignment="Right" Margin="0,20,0,0"/>
+            </StackPanel>
+        </ScrollViewer>
+    </Grid>
+</Window>

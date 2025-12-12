@@ -1,0 +1,38 @@
+<Window x:Class="TradingApp.Views.QuickSignalWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Quick Signal Entry" 
+        Height="350" 
+        Width="400"
+        WindowStartupLocation="CenterScreen"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0" Text="Symbol:" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="1" Name="SymbolTextBox" Margin="0,0,0,15"/>
+
+        <TextBlock Grid.Row="2" Text="Signal Type:" Margin="0,0,0,5"/>
+        <ComboBox Grid.Row="3" Name="SignalTypeComboBox" Margin="0,0,0,15">
+            <ComboBoxItem Content="Buy" IsSelected="True"/>
+            <ComboBoxItem Content="Sell"/>
+        </ComboBox>
+
+        <TextBlock Grid.Row="4" Text="Lot Size:" Margin="0,0,0,5"/>
+        <TextBox Grid.Row="5" Name="LotSizeTextBox" Text="0.01" Margin="0,0,0,15"/>
+
+        <StackPanel Grid.Row="6" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="Send Signal" Click="SendSignal_Click" Width="100" Margin="0,0,10,0" IsDefault="True"/>
+            <Button Content="Cancel" Click="Cancel_Click" Width="100" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
