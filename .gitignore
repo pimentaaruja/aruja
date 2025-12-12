@@ -1,0 +1,120 @@
+# Build artifacts and compiled files
+*.o
+*.obj
+*.exe
+*.so
+*.dylib
+*.a
+*.lib
+
+# MetaTrader 5 specific
+MQL5/Experts/*.ex5
+MQL5/Indicators/*.ex5
+MQL5/Scripts/*.ex5
+*.compiled
+*.log
+
+# Logs directory
+Logs/
+logs/
+*.log
+*_log.txt
+
+# Temporary files
+*.tmp
+*.temp
+*.bak
+*.backup
+*~
+.DS_Store
+Thumbs.db
+
+# IDE and editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+*.sublime-project
+*.sublime-workspace
+.atom/
+
+# OS specific
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+desktop.ini
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Node.js
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# Dependency directories
+vendor/
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv
+
+# Test coverage
+.coverage
+coverage/
+htmlcov/
+
+# Git-related
+.git/
+.gitattributes
+
+# Configuration files (optional - uncomment to ignore)
+# config.json
+# config.xml
+# .env
+
+# Binary files (optional - uncomment to keep repository small)
+# *.dll
+# *.so
+# *.dylib
+
+# Documentation build files (if applicable)
+docs/_build/
+site/
+
+# Cache files
+.cache/
+*.cache
+
+# Misc
+.env.local
+.env.*.local
+.DS_Store

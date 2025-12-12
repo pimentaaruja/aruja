@@ -1,0 +1,184 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<goldsignalpro_config>
+  <metadata>
+    <version>1.0</version>
+    <application>GoldSignal Pro ZeroMQ Expert Advisor</application>
+    <last_updated>2024</last_updated>
+    <description>Advanced configuration template for GoldSignal Pro MT5 EA</description>
+  </metadata>
+
+  <zeromq>
+    <server>
+      <address>tcp://127.0.0.1:5555</address>
+      <protocol>tcp</protocol>
+      <host>127.0.0.1</host>
+      <port>5555</port>
+      <socket_type>PUB</socket_type>
+      <description>ZeroMQ PUB socket for real-time price publishing</description>
+    </server>
+    <connection>
+      <timeout_ms>5000</timeout_ms>
+      <auto_reconnect>true</auto_reconnect>
+      <max_attempts>10</max_attempts>
+      <retry_interval_ms>5000</retry_interval_ms>
+    </connection>
+  </zeromq>
+
+  <updates>
+    <frequency>
+      <value_ms>100</value_ms>
+      <tick_based>false</tick_based>
+      <description>Update frequency: 0 for tick-based, or milliseconds interval</description>
+    </frequency>
+    <message_format>
+      <type>JSON</type>
+      <compression>none</compression>
+      <encoding>UTF-8</encoding>
+    </message_format>
+  </updates>
+
+  <trading>
+    <symbol>
+      <name>XAUUSD</name>
+      <description>Gold vs US Dollar (hardcoded, not configurable)</description>
+    </symbol>
+  </trading>
+
+  <logging>
+    <enabled>true</enabled>
+    <file_output>true</file_output>
+    <console_output>true</console_output>
+    <path>Logs/</path>
+    <level>INFO</level>
+    <rotation>daily</rotation>
+    <description>Logging configuration with daily file rotation</description>
+  </logging>
+
+  <performance>
+    <optimization>
+      <thread_safe>true</thread_safe>
+      <low_latency>true</low_latency>
+      <cpu_efficient>true</cpu_efficient>
+    </optimization>
+    <expectations>
+      <message_frequency_hz_min>2</message_frequency_hz_min>
+      <message_frequency_hz_max>1000</message_frequency_hz_max>
+      <latency_ms_avg>5</latency_ms_avg>
+      <cpu_usage_percent_max>5</cpu_usage_percent_max>
+    </expectations>
+  </performance>
+
+  <message_schema>
+    <field>
+      <name>symbol</name>
+      <type>string</type>
+      <description>Trading symbol (always XAUUSD)</description>
+    </field>
+    <field>
+      <name>bid</name>
+      <type>float</type>
+      <description>Current bid price</description>
+    </field>
+    <field>
+      <name>ask</name>
+      <type>float</type>
+      <description>Current ask price</description>
+    </field>
+    <field>
+      <name>spread</name>
+      <type>float</type>
+      <description>Bid-ask spread (ask - bid)</description>
+    </field>
+    <field>
+      <name>time</name>
+      <type>integer</type>
+      <description>Server timestamp (Unix time, seconds)</description>
+    </field>
+    <field>
+      <name>server_time</name>
+      <type>integer</type>
+      <description>Server timestamp (Unix time, seconds)</description>
+    </field>
+    <field>
+      <name>timestamp_ms</name>
+      <type>integer</type>
+      <description>Millisecond precision timestamp</description>
+    </field>
+    <field>
+      <name>status</name>
+      <type>string</type>
+      <description>Connection status (connected/disconnected)</description>
+    </field>
+  </message_schema>
+
+  <example_message>
+    <symbol>XAUUSD</symbol>
+    <bid>2291.45</bid>
+    <ask>2291.55</ask>
+    <spread>0.1</spread>
+    <time>1702469400</time>
+    <server_time>1702469400</server_time>
+    <timestamp_ms>1702469400123</timestamp_ms>
+    <status>connected</status>
+  </example_message>
+
+  <presets>
+    <preset>
+      <name>production</name>
+      <description>Production deployment with optimized settings</description>
+      <settings>
+        <zmq_server>tcp://127.0.0.1:5555</zmq_server>
+        <update_frequency_ms>100</update_frequency_ms>
+        <enable_logging>false</enable_logging>
+        <auto_reconnect>true</auto_reconnect>
+      </settings>
+    </preset>
+    <preset>
+      <name>development</name>
+      <description>Development environment with detailed logging</description>
+      <settings>
+        <zmq_server>tcp://127.0.0.1:5555</zmq_server>
+        <update_frequency_ms>50</update_frequency_ms>
+        <enable_logging>true</enable_logging>
+        <auto_reconnect>true</auto_reconnect>
+      </settings>
+    </preset>
+    <preset>
+      <name>high_frequency</name>
+      <description>Maximum update frequency for real-time trading</description>
+      <settings>
+        <zmq_server>tcp://127.0.0.1:5555</zmq_server>
+        <update_frequency_ms>0</update_frequency_ms>
+        <enable_logging>false</enable_logging>
+        <auto_reconnect>true</auto_reconnect>
+      </settings>
+    </preset>
+    <preset>
+      <name>low_latency</name>
+      <description>Ultra-low latency configuration</description>
+      <settings>
+        <zmq_server>tcp://127.0.0.1:5555</zmq_server>
+        <update_frequency_ms>10</update_frequency_ms>
+        <enable_logging>false</enable_logging>
+        <auto_reconnect>true</auto_reconnect>
+      </settings>
+    </preset>
+  </presets>
+
+  <system_requirements>
+    <platform>MetaTrader 5</platform>
+    <min_build>3000</min_build>
+    <windows_version>10, 11</windows_version>
+    <architecture>x64</architecture>
+    <dependencies>
+      <library>libzmq.dll</library>
+      <library>libsodium.dll</library>
+    </dependencies>
+  </system_requirements>
+
+  <compatibility>
+    <goldsignalpro_version>1.0+</goldsignalpro_version>
+    <zeromq_version>4.3.x+</zeromq_version>
+    <metatrader5_build>3000+</metatrader5_build>
+  </compatibility>
+</goldsignalpro_config>

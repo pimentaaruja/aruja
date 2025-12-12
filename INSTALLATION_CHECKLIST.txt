@@ -1,0 +1,176 @@
+================================================================================
+GoldSignal Pro ZeroMQ Expert Advisor v1.0
+INSTALLATION CHECKLIST
+================================================================================
+
+Follow this checklist to ensure proper installation of the GoldSignal Pro 
+ZeroMQ Expert Advisor.
+
+PREPARATION
+===========
+[ ] MetaTrader 5 installed (build 3000 or higher)
+[ ] Windows 10 or Windows 11 (x64 architecture)
+[ ] Administrator access to computer
+[ ] Trading account ready (live or demo)
+[ ] All required files downloaded:
+    - GoldSignalPro_ZeroMQ.ex5
+    - libzmq.dll
+    - libsodium.dll
+
+INSTALLATION STEPS
+==================
+
+1. Locate MT5 Installation Directory
+   [ ] Default location: C:\Program Files\MetaTrader 5\
+   [ ] Or: C:\Users\{Username}\AppData\Roaming\MetaQuotes\Terminal\{ID}\
+   [ ] My MT5 path: _______________________________________________
+
+2. Copy Expert Advisor File
+   [ ] Copy: GoldSignalPro_ZeroMQ.ex5
+   [ ] To:   [MT5 Path]\MQL5\Experts\
+   [ ] Verify file copied successfully
+   [ ] File size should be ~779 bytes (placeholder) or larger (compiled)
+
+3. Copy DLL Files
+   [ ] Copy: libzmq.dll
+   [ ] To:   [MT5 Path]\libzmq.dll
+   [ ] Verify file exists in MT5 root directory
+   
+   [ ] Copy: libsodium.dll
+   [ ] To:   [MT5 Path]\libsodium.dll
+   [ ] Verify file exists in MT5 root directory
+
+4. Restart MetaTrader 5
+   [ ] Close MT5 completely (right-click system tray → Exit)
+   [ ] Wait 10 seconds
+   [ ] Reopen MetaTrader 5
+   [ ] Wait for terminal to fully load (~30 seconds)
+
+5. Verify Files Loaded
+   [ ] Open Navigator (Ctrl+N)
+   [ ] Expand "Expert Advisors" folder
+   [ ] GoldSignalPro_ZeroMQ appears in list
+   [ ] Check Experts tab for any error messages
+
+6. Attach EA to Chart
+   [ ] Open XAUUSD chart (any timeframe, e.g., H1)
+   [ ] Right-click GoldSignalPro_ZeroMQ in Navigator
+   [ ] Select "Attach to Chart"
+   [ ] Click OK button
+
+7. Configure Trading Permissions
+   [ ] Press Ctrl+O to open Options
+   [ ] Go to "Advisors" tab
+   [ ] Check: "Allow automated trading"
+   [ ] Check: "Allow DLL imports"
+   [ ] Click OK
+
+VERIFICATION
+============
+
+8. Verify Connection
+   [ ] Check Experts tab for messages
+   [ ] Should see: "EA Initialized Successfully"
+   [ ] Should NOT see error messages
+   [ ] Green indicator on chart (if visible)
+
+9. Check Logging
+   [ ] Locate log directory: [MT5 Path]\MQL5\Logs\
+   [ ] Should have file: GoldSignalPro_ZeroMQ_YYYY.MM.DD.log
+   [ ] Open log file and verify entries:
+       - "EA Initialized Successfully"
+       - "Price Update" messages
+
+10. Monitor Price Updates
+    [ ] Observe Experts tab for periodic status messages
+    [ ] Price updates appearing every 100ms (default)
+    [ ] No error or warning messages
+
+CONFIGURATION (Optional)
+=======================
+
+11. Adjust Settings (if needed)
+    [ ] Right-click EA on chart
+    [ ] Select "Edit inputs"
+    [ ] ZeroMQ Server: tcp://127.0.0.1:5555 (default)
+    [ ] UpdateFrequency: 100 ms (default)
+    [ ] EnableLogging: Yes (default)
+    [ ] Symbol: XAUUSD (hardcoded, not editable)
+    [ ] LogFilePath: Logs/ (default)
+    [ ] Click OK
+
+PRODUCTION READINESS
+====================
+
+12. Pre-Production Testing
+    [ ] EA running for at least 1 hour without errors
+    [ ] CPU usage stays below 5%
+    [ ] Memory usage stable at 5-10 MB
+    [ ] No crashes or disconnections
+    [ ] Log file updated with new entries
+
+13. GoldSignal Pro Integration
+    [ ] Receiver application listening on tcp://127.0.0.1:5555
+    [ ] Messages being received (verify in receiver logs)
+    [ ] Message format correct (JSON with all fields)
+    [ ] Message frequency matches configuration
+
+TROUBLESHOOTING
+===============
+
+If you encounter issues, check:
+
+[ ] EA Not Appearing?
+    - Verify file: [MT5]\MQL5\Experts\GoldSignalPro_ZeroMQ.ex5
+    - File extension must be .ex5 (not .mq5)
+    - Restart MT5 completely
+    - Check Experts tab for errors
+
+[ ] DLL Errors?
+    - Check files exist: [MT5]\libzmq.dll and [MT5]\libsodium.dll
+    - Files must be in MT5 root directory
+    - Verify "Allow DLL imports" is enabled
+    - Check antivirus isn't blocking DLLs
+    - Restart MT5
+
+[ ] No Updates?
+    - Verify UpdateFrequency is set (default 100ms)
+    - Check socket address is correct
+    - Verify receiver is listening
+    - Review logs for connection errors
+
+See README_EA.md for detailed troubleshooting.
+
+FINAL VERIFICATION
+==================
+
+14. Production Deployment
+    [ ] All checklist items completed
+    [ ] No error messages
+    [ ] Logging working
+    [ ] Messages flowing
+    [ ] Performance acceptable
+    [ ] Ready for production trading
+
+STATUS
+======
+
+Installation Date: ____________
+Installed by: __________________
+MT5 Path: ______________________________________________________
+Configuration Used: [ ] Default  [ ] Custom
+Notes: ________________________________________________________
+_______________________________________________________________
+
+COMPLETION
+==========
+
+[ ] ALL ITEMS COMPLETED
+
+Estimated time to complete: 10-15 minutes
+Support: See README_EA.md or contact GoldSignal Pro support
+
+================================================================================
+GoldSignal Pro ZeroMQ EA v1.0 - Installation Complete!
+Ready for production deployment.
+================================================================================
