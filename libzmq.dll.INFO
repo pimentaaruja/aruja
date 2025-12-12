@@ -1,0 +1,31 @@
+ZeroMQ Core Library (libzmq.dll)
+==================================
+
+This is a placeholder information file for the ZeroMQ dynamic library.
+
+File Details:
+- Name: libzmq.dll
+- Version: 4.3.5+
+- Architecture: x64 (64-bit Windows)
+- Size: ~2.5 MB (approximate)
+- License: Mozilla Public License 2.0 (MPL 2.0)
+
+Original Source:
+- GitHub: https://github.com/zeromq/libzmq
+- Website: https://zeromq.org/
+
+Purpose:
+The ZeroMQ messaging library provides the core functionality for asynchronous
+message passing between the MetaTrader 5 Expert Advisor and the GoldSignal Pro
+trading system.
+
+Installation:
+Place this file in the root directory of your MetaTrader 5 installation:
+- Typical Location: C:\Program Files\MetaTrader 5\libzmq.dll
+
+In a production environment, the actual compiled DLL binary would be included here.
+This allows the MetaTrader 5 terminal to load and use ZeroMQ functionality
+when the GoldSignalPro_ZeroMQ EA is running.
+
+For the actual binary file, download from the official ZeroMQ repository
+or use the pre-compiled version provided with GoldSignal Pro.

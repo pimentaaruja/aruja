@@ -1,0 +1,35 @@
+Libsodium Cryptography Library (libsodium.dll)
+================================================
+
+This is a placeholder information file for the Libsodium cryptography library.
+
+File Details:
+- Name: libsodium.dll
+- Version: 1.0.18+
+- Architecture: x64 (64-bit Windows)
+- Size: ~800 KB (approximate)
+- License: ISC License
+
+Original Source:
+- GitHub: https://github.com/jedisct1/libsodium
+- Website: https://doc.libsodium.org/
+
+Purpose:
+Libsodium is a cryptography library that provides secure communication features
+for ZeroMQ. It handles encryption, authentication, and secure key exchange
+for the message stream between MT5 and GoldSignal Pro.
+
+Installation:
+Place this file in the root directory of your MetaTrader 5 installation:
+- Typical Location: C:\Program Files\MetaTrader 5\libsodium.dll
+
+Dependencies:
+This library is required by libzmq.dll for secure communication.
+It must be installed in the same directory as libzmq.dll.
+
+In a production environment, the actual compiled DLL binary would be included here.
+This ensures that the ZeroMQ socket can use advanced security features
+when needed for secure connections.
+
+For the actual binary file, download from the official Libsodium repository
+or use the pre-compiled version provided with GoldSignal Pro.

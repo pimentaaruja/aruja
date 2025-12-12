@@ -1,0 +1,105 @@
+{
+  "version": "1.0",
+  "application": "GoldSignal Pro ZeroMQ Expert Advisor",
+  "last_updated": "2024",
+  
+  "zeromq": {
+    "server_address": "tcp://127.0.0.1:5555",
+    "protocol": "tcp",
+    "host": "127.0.0.1",
+    "port": 5555,
+    "socket_type": "PUB",
+    "description": "ZeroMQ PUB socket for publishing price data"
+  },
+  
+  "updates": {
+    "frequency_ms": 100,
+    "tick_based": false,
+    "description": "Update frequency in milliseconds (0 = tick-based, real-time)"
+  },
+  
+  "trading": {
+    "symbol": "XAUUSD",
+    "description": "Trading symbol (hardcoded to XAUUSD only)"
+  },
+  
+  "logging": {
+    "enabled": true,
+    "file_output": true,
+    "log_path": "Logs/",
+    "console_output": true,
+    "log_level": "INFO",
+    "description": "Logging configuration"
+  },
+  
+  "connection": {
+    "auto_reconnect": true,
+    "max_reconnect_attempts": 10,
+    "reconnect_interval_ms": 5000,
+    "connection_timeout_ms": 5000,
+    "description": "Connection management settings"
+  },
+  
+  "performance": {
+    "thread_safe": true,
+    "cpu_optimization": true,
+    "minimal_latency": true,
+    "description": "Performance optimization settings"
+  },
+  
+  "message_format": {
+    "type": "JSON",
+    "fields": [
+      "symbol",
+      "bid",
+      "ask",
+      "spread",
+      "time",
+      "server_time",
+      "timestamp_ms",
+      "status"
+    ]
+  },
+  
+  "example_message": {
+    "symbol": "XAUUSD",
+    "bid": 2291.45,
+    "ask": 2291.55,
+    "spread": 0.1,
+    "time": 1702469400,
+    "server_time": 1702469400,
+    "timestamp_ms": 1702469400123,
+    "status": "connected"
+  },
+  
+  "presets": {
+    "production": {
+      "zmq_server": "tcp://127.0.0.1:5555",
+      "update_frequency_ms": 100,
+      "enable_logging": false,
+      "auto_reconnect": true,
+      "description": "Production deployment with minimal logging"
+    },
+    "development": {
+      "zmq_server": "tcp://127.0.0.1:5555",
+      "update_frequency_ms": 50,
+      "enable_logging": true,
+      "auto_reconnect": true,
+      "description": "Development with verbose logging"
+    },
+    "high_frequency": {
+      "zmq_server": "tcp://127.0.0.1:5555",
+      "update_frequency_ms": 0,
+      "enable_logging": false,
+      "auto_reconnect": true,
+      "description": "Tick-based updates for maximum frequency"
+    },
+    "low_latency": {
+      "zmq_server": "tcp://127.0.0.1:5555",
+      "update_frequency_ms": 10,
+      "enable_logging": false,
+      "auto_reconnect": true,
+      "description": "Ultra-low latency with 10ms updates"
+    }
+  }
+}
