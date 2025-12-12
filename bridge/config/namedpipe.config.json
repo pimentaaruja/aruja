@@ -1,0 +1,22 @@
+{
+  "namedPipe": {
+    "pipeName": "Mt5Bridge",
+    "timeout": 5000,
+    "bufferSize": 65536,
+    "maxConnections": 1
+  },
+  "mt5": {
+    "symbol": "XAUUSD",
+    "updateIntervalMs": 500,
+    "heartbeatIntervalMs": 1000
+  },
+  "compatibility": {
+    "metaApiBridge": true,
+    "description": "Compatible with MetaApi bridge for enterprise deployments"
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "path": "%APPDATA%\\Mt5Desktop\\logs"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "zmq": {
+    "version": "4.3.4",
+    "protocol": "tcp",
+    "host": "127.0.0.1",
+    "port": 5555,
+    "timeout": 5000,
+    "reconnectInterval": 1000,
+    "maxReconnectAttempts": 10,
+    "pollIntervalMs": 100
+  },
+  "mt5": {
+    "symbol": "XAUUSD",
+    "updateIntervalMs": 500,
+    "heartbeatIntervalMs": 1000
+  },
+  "security": {
+    "requireAuthentication": false,
+    "allowRemoteConnections": false,
+    "tlsEnabled": false
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "path": "%APPDATA%\\Mt5Desktop\\logs"
+  }
+}

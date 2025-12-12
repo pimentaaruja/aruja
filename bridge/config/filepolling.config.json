@@ -1,0 +1,26 @@
+{
+  "filePolling": {
+    "pollingDirectory": "%APPDATA%\\Mt5Desktop\\polling",
+    "pollingIntervalMs": 1000,
+    "fileExtension": "csv",
+    "filePattern": "prices_*.csv",
+    "archiveOldFiles": true,
+    "retentionDays": 7
+  },
+  "csv": {
+    "delimiter": ",",
+    "headerRow": true,
+    "dateFormat": "yyyy-MM-dd HH:mm:ss",
+    "expectedColumns": ["Timestamp", "Symbol", "Bid", "Ask", "Volume"]
+  },
+  "mt5": {
+    "symbol": "XAUUSD",
+    "updateIntervalMs": 5000,
+    "heartbeatIntervalMs": 10000
+  },
+  "logging": {
+    "enabled": true,
+    "level": "INFO",
+    "path": "%APPDATA%\\Mt5Desktop\\logs"
+  }
+}
