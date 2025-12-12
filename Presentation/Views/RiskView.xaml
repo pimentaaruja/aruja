@@ -1,0 +1,400 @@
+<UserControl
+    x:Class="TradingPlatform.Presentation.Views.RiskView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TradingPlatform.Presentation.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{ThemeResource DarkSurface}"
+                BorderBrush="{ThemeResource DarkAccent}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,20">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <TextBlock Grid.Column="0"
+                           Text="🛡️ Risk Management"
+                           FontSize="24"
+                           FontWeight="Bold"
+                           Foreground="{ThemeResource GoldAccent}"
+                           VerticalAlignment="Center"/>
+
+                <Button Grid.Column="1"
+                        Content="Apply Conservative"
+                        Style="{StaticResource SecondaryButtonStyle}"
+                        Command="{x:Bind ViewModel.ApplyPresetRiskCommand}"
+                        Margin="0,0,10,0"/>
+
+                <Button Grid.Column="2"
+                        Content="Apply Aggressive"
+                        Style="{StaticResource DangerButtonStyle}"
+                        Command="{x:Bind ViewModel.ApplyAggressiveRiskCommand}"/>
+            </Grid>
+        </Border>
+
+        <!-- Main Content -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="400"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Risk Settings Panel -->
+            <Border Grid.Column="0"
+                    Background="{ThemeResource DarkSurface}"
+                    BorderBrush="{ThemeResource DarkAccent}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+                <ScrollViewer>
+                    <StackPanel>
+                        <!-- Risk Percent Slider -->
+                        <TextBlock Text="Risk Per Trade"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,10"/>
+                        
+                        <TextBlock Text="{x:Bind ViewModel.RiskSliderValue, StringFormat=F2%}"
+                                   FontSize="24"
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource GoldAccent}"
+                                   HorizontalAlignment="Center"
+                                   Margin="0,0,0,10"/>
+                        
+                        <Slider x:Name="RiskSlider"
+                                Minimum="0.1"
+                                Maximum="5.0"
+                                Value="{x:Bind ViewModel.RiskSliderValue, Mode=TwoWay}"
+                                TickFrequency="0.1"
+                                IsSnapToTickEnabled="True"
+                                ValueChanged="RiskSlider_ValueChanged"
+                                Margin="0,0,0,20"/>
+
+                        <!-- Loss Limits -->
+                        <TextBlock Text="Loss Limits"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Daily Loss Limit" FontSize="12" Foreground="{ThemeResource LightText}"/>
+                            <TextBox Grid.Row="0" Grid.Column="1" 
+                                     Text="{x:Bind ViewModel.Settings.DailyLossLimit, Mode=TwoWay}"
+                                     Width="100"
+                                     Margin="10,0,0,0"/>
+                            
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Weekly Loss Limit" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,10,0,0"/>
+                            <TextBox Grid.Row="1" Grid.Column="1" 
+                                     Text="{x:Bind ViewModel.Settings.WeeklyLossLimit, Mode=TwoWay}"
+                                     Width="100"
+                                     Margin="10,10,0,0"/>
+                        </Grid>
+
+                        <!-- Position Sizing Settings -->
+                        <TextBlock Text="Position Sizing"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,10"/>
+
+                        <Grid Margin="0,0,0,15">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="Max Daily Signals" FontSize="12" Foreground="{ThemeResource LightText}"/>
+                            <NumberBox Grid.Row="0" Grid.Column="1" 
+                                       Value="{x:Bind ViewModel.Settings.MaxDailySignals, Mode=TwoWay}"
+                                       Width="80"
+                                       Margin="10,0,0,0"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Text="Min Risk:Reward" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,10,0,0"/>
+                            <NumberBox Grid.Row="1" Grid.Column="1" 
+                                       Value="{x:Bind ViewModel.Settings.MinRiskReward, Mode=TwoWay}"
+                                       Width="80"
+                                       Margin="10,10,0,0"/>
+
+                            <ToggleSwitch Grid.Row="2" Grid.Column="0" 
+                                          Content="Auto Position Sizing"
+                                          IsOn="{x:Bind ViewModel.Settings.EnablePositionSizing, Mode=TwoWay}"
+                                          Margin="0,10,0,0"/>
+                        </Grid>
+
+                        <!-- Engine Controls -->
+                        <TextBlock Text="Engine Controls"
+                                   FontSize="16"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,10"/>
+
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <Button Grid.Row="0" Grid.Column="0"
+                                    Content="Reset Daily"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{x:Bind ViewModel.ResetDailyLimitsCommand}"
+                                    Margin="0,0,5,0"/>
+
+                            <Button Grid.Row="0" Grid.Column="1"
+                                    Content="Reset Weekly"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{x:Bind ViewModel.ResetWeeklyLimitsCommand}"
+                                    Margin="5,0,0,0"/>
+
+                            <Button Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                    Content="{x:Bind ViewModel.IsEngineLocked, Converter={StaticResource BoolToLockTextConverter}}"
+                                    Style="{StaticResource DangerButtonStyle}"
+                                    Command="{x:Bind ViewModel.LockEngineCommand}"
+                                    Margin="0,10,0,0"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="0" Grid.ColumnSpan="2"
+                                       Text="{x:Bind ViewModel.StatusMessage}"
+                                       Foreground="{ThemeResource DangerRed}"
+                                       FontWeight="SemiBold"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"
+                                       Margin="0,35,0,0"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+            </Border>
+
+            <!-- Position Calculator Panel -->
+            <Border Grid.Column="1"
+                    Background="{ThemeResource DarkSurface}"
+                    BorderBrush="{ThemeResource DarkAccent}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Position Calculator Header -->
+                    <TextBlock Grid.Row="0"
+                               Text="Position Size Calculator"
+                               FontSize="18"
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource LightText}"
+                               Margin="0,0,0,20"/>
+
+                    <Grid Grid.Row="1">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Input Panel -->
+                        <StackPanel Grid.Column="0" Margin="0,0,20,0">
+                            <TextBlock Text="Inputs"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource GoldAccent}"
+                                       Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Symbol" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <ComboBox x:Name="SymbolComboBox"
+                                      ItemsSource="{x:Bind ViewModel.Symbols}"
+                                      SelectedItem="{x:Bind ViewModel.SelectedSymbol, Mode=TwoWay}"
+                                      Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Entry Price" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <TextBox x:Name="EntryPriceTextBox"
+                                     Text="{x:Bind ViewModel.EntryPrice, Mode=TwoWay}"
+                                     InputScope="Number"
+                                     Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Stop Loss" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <TextBox x:Name="StopLossTextBox"
+                                     Text="{x:Bind ViewModel.StopLoss, Mode=TwoWay}"
+                                     InputScope="Number"
+                                     Margin="0,0,0,15"/>
+
+                            <TextBlock Text="Account Size" FontSize="12" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <TextBox x:Name="AccountSizeTextBox"
+                                     Text="{x:Bind ViewModel.AccountSize, Mode=TwoWay}"
+                                     InputScope="Number"
+                                     Margin="0,0,0,20"/>
+
+                            <Button Content="💰 Load Current Prices"
+                                    Style="{StaticResource SecondaryButtonStyle}"
+                                    Command="{x:Bind ViewModel.LoadCurrentPricesCommand}"
+                                    HorizontalAlignment="Stretch"
+                                    Margin="0,0,0,10"/>
+
+                            <Button Content="🧮 Calculate Position"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{x:Bind ViewModel.CalculatePositionSizeCommand}"
+                                    HorizontalAlignment="Stretch"/>
+                        </StackPanel>
+
+                        <!-- Results Panel -->
+                        <StackPanel Grid.Column="1">
+                            <TextBlock Text="Results"
+                                       FontSize="14"
+                                       FontWeight="SemiBold"
+                                       Foreground="{ThemeResource GoldAccent}"
+                                       Margin="0,0,0,15"/>
+
+                            <Border Background="{ThemeResource DarkAccent}"
+                                    BorderBrush="{ThemeResource GoldAccent}"
+                                    BorderThickness="2"
+                                    CornerRadius="8"
+                                    Padding="20">
+                                <Grid>
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                        <RowDefinition Height="Auto"/>
+                                    </Grid.RowDefinitions>
+
+                                    <TextBlock Grid.Row="0" Text="Recommended Lot Size" FontSize="12" Foreground="{ThemeResource LightText}" HorizontalAlignment="Center"/>
+                                    <TextBlock Grid.Row="1" Text="{x:Bind ViewModel.CurrentPositionSize.LotSize, StringFormat=F2}"
+                                               FontSize="32"
+                                               FontWeight="Bold"
+                                               Foreground="{ThemeResource GoldAccent}"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,0,0,20"/>
+
+                                    <Grid Grid.Row="2" Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="Risk Amount" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CurrentPositionSize.RiskAmount, StringFormat=C2}"
+                                                   FontSize="12" FontWeight="Bold" Foreground="{ThemeResource LightText}" HorizontalAlignment="Right"/>
+                                    </Grid>
+
+                                    <Grid Grid.Row="3" Margin="0,0,0,10">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+
+                                        <TextBlock Grid.Column="0" Text="Price Difference" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Column="1" Text="{x:Bind ViewModel.CurrentPositionSize.PriceDifference, StringFormat=F2}"
+                                                   FontSize="12" FontWeight="Bold" Foreground="{ThemeResource LightText}" HorizontalAlignment="Right"/>
+                                    </Grid>
+
+                                    <Border Grid.Row="4"
+                                            Background="{x:Bind ViewModel.CurrentPositionSize.IsValid, Converter={StaticResource BoolToSuccessColorConverter}}"
+                                            CornerRadius="4"
+                                            Padding="10,5">
+                                        <TextBlock Text="{x:Bind ViewModel.CurrentPositionSize.ValidationMessage}"
+                                                   FontWeight="SemiBold"
+                                                   Foreground="White"
+                                                   HorizontalAlignment="Center"/>
+                                    </Border>
+                                </Grid>
+                            </Border>
+
+                            <!-- Risk Statistics -->
+                            <Border Background="{ThemeResource DarkAccent}"
+                                    CornerRadius="4"
+                                    Padding="15"
+                                    Margin="0,20,0,0">
+                                <StackPanel>
+                                    <TextBlock Text="Current Risk Status"
+                                               FontSize="14"
+                                               FontWeight="SemiBold"
+                                               Foreground="{ThemeResource LightText}"
+                                               Margin="0,0,0,10"/>
+
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Grid.RowDefinitions>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                            <RowDefinition Height="Auto"/>
+                                        </Grid.RowDefinitions>
+
+                                        <TextBlock Grid.Row="0" Grid.Column="0" Text="Daily P&L" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Row="0" Grid.Column="1" 
+                                                   Text="{x:Bind ViewModel.Statistics.DailyPnL, StringFormat=C2}"
+                                                   FontSize="12" FontWeight="Bold" 
+                                                   Foreground="{x:Bind ViewModel.Statistics.DailyPnL, Converter={StaticResource DecimalToColorConverter}}"
+                                                   HorizontalAlignment="Right"/>
+
+                                        <TextBlock Grid.Row="1" Grid.Column="0" Text="Daily Signals" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Row="1" Grid.Column="1" Text="{x:Bind ViewModel.Statistics.DailySignalCount}"
+                                                   FontSize="12" FontWeight="Bold" Foreground="{ThemeResource LightText}" HorizontalAlignment="Right"/>
+
+                                        <TextBlock Grid.Row="2" Grid.Column="0" Text="Remaining Risk" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Row="2" Grid.Column="1" Text="{x:Bind ViewModel.Statistics.RemainingRisk, StringFormat=F2%}"
+                                                   FontSize="12" FontWeight="Bold" Foreground="{ThemeResource LightText}" HorizontalAlignment="Right"/>
+
+                                        <TextBlock Grid.Row="3" Grid.Column="0" Text="Can Trade" FontSize="10" Foreground="{ThemeResource LightText}"/>
+                                        <TextBlock Grid.Row="3" Grid.Column="1" 
+                                                   Text="{x:Bind ViewModel.Statistics.CanTrade, Converter={StaticResource BoolToYesNoConverter}}"
+                                                   FontSize="12" FontWeight="Bold" 
+                                                   Foreground="{x:Bind ViewModel.Statistics.CanTrade, Converter={StaticResource BoolToSuccessColorConverter}}"
+                                                   HorizontalAlignment="Right"/>
+
+                                        <ProgressBar Grid.Row="4" Grid.ColumnSpan="2"
+                                                     Value="{x:Bind ViewModel.Statistics.TodayLoss}"
+                                                     Maximum="{x:Bind ViewModel.Settings.DailyLossLimit}"
+                                                     Foreground="{x:Bind ViewModel.Statistics.TodayLoss, Converter={StaticResource DecimalToRiskColorConverter}}"
+                                                     Margin="0,10,0,0"/>
+                                    </Grid>
+                                </StackPanel>
+                            </Border>
+                        </StackPanel>
+                    </Grid>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>
