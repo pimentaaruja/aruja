@@ -1,0 +1,234 @@
+<Window x:Class="TradingApp.Views.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Settings" 
+        Height="650" 
+        Width="800"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize">
+    
+    <Grid Margin="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TabControl Grid.Row="0">
+            <TabItem Header="General">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="Application Settings" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <CheckBox Name="AutoStartCheckBox" Content="Start with Windows" Margin="0,0,0,10"/>
+                                <CheckBox Name="MinimizeToTrayCheckBox" Content="Minimize to system tray" Margin="0,0,0,10"/>
+                                <CheckBox Name="CheckUpdatesOnStartupCheckBox" Content="Check for updates on startup" Margin="0,0,0,10"/>
+                                <CheckBox Name="PlaySoundsCheckBox" Content="Play notification sounds" Margin="0,0,0,10"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Trading Mode" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <RadioButton Name="TestModeRadio" Content="Test Mode (Simulated trading, no real connections)" Margin="0,0,0,10" GroupName="TradingMode"/>
+                                <RadioButton Name="PaperModeRadio" Content="Paper Mode (Real data, simulated trades)" Margin="0,0,0,10" GroupName="TradingMode"/>
+                                <RadioButton Name="LiveModeRadio" Content="Live Mode (Real trading - USE WITH CAUTION)" GroupName="TradingMode"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Community" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <Label Content="Telegram Channel URL:"/>
+                                <TextBox Name="TelegramUrlTextBox" Margin="0,0,0,10"/>
+                                <Button Content="Join Telegram" Click="JoinTelegram_Click" Width="120" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="MT5 Connection">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="MT5 Connector Selection" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <Label Content="Select MT5 Terminal:"/>
+                                <ComboBox Name="MT5ConnectorComboBox" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="MT5 Terminal 1 (Default)" IsSelected="True"/>
+                                    <ComboBoxItem Content="MT5 Terminal 2"/>
+                                    <ComboBoxItem Content="MT5 Terminal 3"/>
+                                </ComboBox>
+                                
+                                <Label Content="ZeroMQ Connection String:"/>
+                                <TextBox Name="ZeroMQConnectionTextBox" Text="tcp://localhost:5555" Margin="0,0,0,10"/>
+                                
+                                <Button Content="Test Connection" Click="TestConnection_Click" Width="120" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                                <TextBlock Name="ConnectionStatusText" Text="Not connected" Foreground="Red"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="MT5 Bridge Installation">
+                            <StackPanel Margin="10">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    The MT5 bridge files need to be copied to your MT5 installation directory.
+                                </TextBlock>
+                                <Button Content="Open MT5 Bridge Folder" Click="OpenBridgeFolder_Click" Width="180" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                                <Button Content="View Setup Guide" Click="ViewMT5Guide_Click" Width="180" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Appearance">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="Color Palette" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <Label Content="Theme:"/>
+                                <ComboBox Name="ThemeComboBox" SelectionChanged="Theme_SelectionChanged" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="Light" IsSelected="True"/>
+                                    <ComboBoxItem Content="Dark"/>
+                                    <ComboBoxItem Content="Professional Blue"/>
+                                    <ComboBoxItem Content="Forest Green"/>
+                                    <ComboBoxItem Content="Midnight Purple"/>
+                                </ComboBox>
+
+                                <Label Content="Primary Color:"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBox Name="PrimaryColorTextBox" Width="100" Text="#0078D4" Margin="0,0,10,0"/>
+                                    <Button Content="Pick Color" Click="PickPrimaryColor_Click" Width="100"/>
+                                </StackPanel>
+
+                                <Label Content="Accent Color:"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBox Name="AccentColorTextBox" Width="100" Text="#106EBE" Margin="0,0,10,0"/>
+                                    <Button Content="Pick Color" Click="PickAccentColor_Click" Width="100"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Gradient Effects" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <CheckBox Name="UseGradientsCheckBox" Content="Enable gradient effects" Margin="0,0,0,10"/>
+                                <Label Content="Gradient Start:"/>
+                                <StackPanel Orientation="Horizontal" Margin="0,0,0,10">
+                                    <TextBox Name="GradientStartTextBox" Width="100" Text="#0078D4" Margin="0,0,10,0"/>
+                                    <Button Content="Pick Color" Click="PickGradientStart_Click" Width="100"/>
+                                </StackPanel>
+                                <Label Content="Gradient End:"/>
+                                <StackPanel Orientation="Horizontal">
+                                    <TextBox Name="GradientEndTextBox" Width="100" Text="#00BCF2" Margin="0,0,10,0"/>
+                                    <Button Content="Pick Color" Click="PickGradientEnd_Click" Width="100"/>
+                                </StackPanel>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Preview">
+                            <Border Name="PreviewBorder" Height="100" Margin="10" BorderBrush="Gray" BorderThickness="1">
+                                <TextBlock Text="Preview Area" VerticalAlignment="Center" HorizontalAlignment="Center" FontSize="16"/>
+                            </Border>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Notifications">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="Sound Settings" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <CheckBox Name="EnableSoundsCheckBox" Content="Enable notification sounds" Margin="0,0,0,10"/>
+                                <Label Content="Trade Signal Sound:"/>
+                                <ComboBox Name="SignalSoundComboBox" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="Chime" IsSelected="True"/>
+                                    <ComboBoxItem Content="Bell"/>
+                                    <ComboBoxItem Content="Alert"/>
+                                    <ComboBoxItem Content="Custom..."/>
+                                </ComboBox>
+                                <Button Content="Test Sound" Click="TestSound_Click" Width="100" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Visual Effects">
+                            <StackPanel Margin="10">
+                                <CheckBox Name="EnableConfettiCheckBox" Content="Show confetti on successful trades" Margin="0,0,0,10"/>
+                                <Button Content="Test Confetti" Click="TestConfetti_Click" Width="100" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Backup & Restore">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="Backup Settings" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    Backup your settings, rules, and session configurations to a file.
+                                </TextBlock>
+                                <Button Content="Create Backup..." Click="CreateBackup_Click" Width="150" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                                <CheckBox Name="AutoBackupCheckBox" Content="Automatic daily backups" Margin="0,0,0,5"/>
+                                <Label Content="Backup Location:"/>
+                                <Grid Margin="0,0,0,10">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="*"/>
+                                        <ColumnDefinition Width="Auto"/>
+                                    </Grid.ColumnDefinitions>
+                                    <TextBox Name="BackupLocationTextBox" Grid.Column="0" Margin="0,0,10,0" IsReadOnly="True"/>
+                                    <Button Grid.Column="1" Content="Browse..." Click="BrowseBackupLocation_Click" Width="80"/>
+                                </Grid>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Restore Settings">
+                            <StackPanel Margin="10">
+                                <TextBlock TextWrapping="Wrap" Margin="0,0,0,10">
+                                    Restore settings from a previously created backup file.
+                                </TextBlock>
+                                <Button Content="Restore from Backup..." Click="RestoreBackup_Click" Width="150" HorizontalAlignment="Left"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+
+            <TabItem Header="Updates">
+                <ScrollViewer VerticalScrollBarVisibility="Auto">
+                    <StackPanel Margin="10">
+                        <GroupBox Header="Update Settings" Margin="0,0,0,10">
+                            <StackPanel Margin="10">
+                                <CheckBox Name="AutoCheckUpdatesCheckBox" Content="Automatically check for updates" Margin="0,0,0,10"/>
+                                <Label Content="Check frequency:"/>
+                                <ComboBox Name="UpdateFrequencyComboBox" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="On startup" IsSelected="True"/>
+                                    <ComboBoxItem Content="Daily"/>
+                                    <ComboBoxItem Content="Weekly"/>
+                                    <ComboBoxItem Content="Never"/>
+                                </ComboBox>
+                                
+                                <Label Content="Update Channel:"/>
+                                <ComboBox Name="UpdateChannelComboBox" Margin="0,0,0,10">
+                                    <ComboBoxItem Content="Stable" IsSelected="True"/>
+                                    <ComboBoxItem Content="Beta"/>
+                                </ComboBox>
+                            </StackPanel>
+                        </GroupBox>
+
+                        <GroupBox Header="Check for Updates">
+                            <StackPanel Margin="10">
+                                <TextBlock Name="CurrentVersionText" Text="Current Version: 1.0.0" Margin="0,0,0,10"/>
+                                <TextBlock Name="UpdateStatusText" Text="Update status: Not checked" Margin="0,0,0,10"/>
+                                <Button Content="Check for Updates Now" Click="CheckUpdatesNow_Click" Width="180" HorizontalAlignment="Left" Margin="0,0,0,10"/>
+                            </StackPanel>
+                        </GroupBox>
+                    </StackPanel>
+                </ScrollViewer>
+            </TabItem>
+        </TabControl>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,10,0,0">
+            <Button Content="Save" Click="Save_Click" Width="80" Margin="0,0,10,0" IsDefault="True"/>
+            <Button Content="Cancel" Click="Cancel_Click" Width="80" IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>

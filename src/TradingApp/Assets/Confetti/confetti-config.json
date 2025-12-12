@@ -1,0 +1,20 @@
+{
+  "colors": [
+    "#FFD700",
+    "#FF6B6B",
+    "#4ECDC4",
+    "#45B7D1",
+    "#FFA07A",
+    "#98D8C8",
+    "#F7DC6F"
+  ],
+  "particleCount": 100,
+  "spread": 70,
+  "startVelocity": 45,
+  "decay": 0.9,
+  "gravity": 1,
+  "drift": 0,
+  "ticks": 200,
+  "shapes": ["square", "circle"],
+  "scalar": 1
+}
