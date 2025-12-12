@@ -1,0 +1,149 @@
+<Window
+    x:Class="TradingPlatform.Presentation.Views.MainWindow"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Title="Trading Platform"
+    Height="1000"
+    Width="1600"
+    Background="{ThemeResource MainAcrylicBrush}"
+    Foreground="{ThemeResource LightText}"
+    WindowStartupLocation="CenterScreen">
+
+    <Grid x:Name="MainContentGrid">
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="250"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Sidebar Navigation -->
+        <Border Grid.Column="0" 
+                Background="{ThemeResource DarkSurface}"
+                BorderBrush="{ThemeResource DarkAccent}"
+                BorderThickness="0,0,1,0">
+            <StackPanel Margin="0,20,0,0">
+                <!-- Logo/Title -->
+                <TextBlock Text="⚡ Trading Platform" 
+                           FontSize="18" 
+                           FontWeight="Bold"
+                           Foreground="{ThemeResource GoldAccent}"
+                           HorizontalAlignment="Center"
+                           Margin="0,0,0,30"/>
+
+                <!-- Navigation Tabs -->
+                <NavigationView x:Name="SidebarNavigation"
+                               IsSettingsVisible="False"
+                               IsBackButtonVisible="Collapsed"
+                               SelectionFollowsFocus="Disabled"
+                               PaneDisplayMode="Left">
+                    <NavigationView.MenuItems>
+                        <NavigationViewItem x:Name="SignalsTab" 
+                                           Content="📊 Signals" 
+                                           Tag="Signals"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                        <NavigationViewItem x:Name="ChartTab" 
+                                           Content="📈 Live Chart" 
+                                           Tag="Live Chart"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                        <NavigationViewItem x:Name="StrategiesTab" 
+                                           Content="🎯 Strategies" 
+                                           Tag="Strategies"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                        <NavigationViewItem x:Name="JournalTab" 
+                                           Content="📝 Journal" 
+                                           Tag="Journal"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                        <NavigationViewItem x:Name="RiskTab" 
+                                           Content="🛡️ Risk" 
+                                           Tag="Risk"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                        <NavigationViewItem x:Name="ToolsTab" 
+                                           Content="🔧 Tools" 
+                                           Tag="Tools"
+                                           Tapped="NavigationViewItem_Tapped"/>
+                    </NavigationView.MenuItems>
+                </NavigationView>
+            </StackPanel>
+        </Border>
+
+        <!-- Main Content Area -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+
+            <!-- Top Ribbon Bar -->
+            <Border x:Name="RibbonPanel"
+                    Grid.Row="0"
+                    Background="{ThemeResource MainMicaBrush}"
+                    BorderBrush="{ThemeResource DarkAccent}"
+                    BorderThickness="0,0,0,1"
+                    Padding="20,10">
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <!-- Ticker Information -->
+                    <StackPanel Grid.Column="0" Orientation="Horizontal">
+                        <TextBlock Text="XAUUSD" 
+                                   FontWeight="Bold"
+                                   Foreground="{ThemeResource GoldAccent}"
+                                   Margin="0,0,20,0"/>
+                        <TextBlock Text="{x:Bind ViewModel.CurrentTicker.Bid, FallbackValue='2000.50'}"
+                                   Margin="0,0,5,0"/>
+                        <TextBlock Text="{x:Bind ViewModel.CurrentTicker.SpreadString, FallbackValue='0.50'}"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,20,0"/>
+                        <TextBlock Text="{x:Bind ViewModel.CurrentTicker.ServerTimeString, FallbackValue='14:30:25'}"
+                                   Foreground="{ThemeResource LightText}"
+                                   FontSize="12"/>
+                    </StackPanel>
+
+                    <!-- Action Buttons -->
+                    <Button Grid.Column="1"
+                            Content="🔄 Refresh"
+                            Style="{StaticResource RibbonButtonStyle}"
+                            Command="{x:Bind ViewModel.RefreshDataCommand}"
+                            Margin="0,0,10,0"/>
+
+                    <Button Grid.Column="2"
+                            Content="{x:Bind ViewModel.IsSignalsEngineRunning, Converter={StaticResource BoolToToggleTextConverter}}"
+                            Style="{StaticResource RibbonButtonStyle}"
+                            Command="{x:Bind ViewModel.ToggleSignalsEngineCommand}"
+                            Margin="0,0,10,0"/>
+
+                    <Button Grid.Column="3"
+                            Content="🔒 Risk Lock"
+                            Style="{StaticResource RibbonButtonStyle}"
+                            Command="{x:Bind ViewModel.ToggleRiskLockCommand}"/>
+                </Grid>
+            </Border>
+
+            <!-- Tab Content -->
+            <Frame x:Name="TabContentFrame" 
+                   Grid.Row="1"
+                   Background="Transparent"/>
+        </Grid>
+    </Grid>
+
+    <!-- Custom Title Bar -->
+    <Grid x:Name="AppTitleBar" 
+          Background="Transparent"
+          Height="48"
+          VerticalAlignment="Top"
+          HorizontalAlignment="Stretch">
+        <TextBlock x:Name="AppTitle"
+                   Text="Trading Platform"
+                   VerticalAlignment="Center"
+                   Margin="16,0,0,0"
+                   FontWeight="SemiBold"
+                   Foreground="{ThemeResource LightText}"/>
+    </Grid>
+</Window>

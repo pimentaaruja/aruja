@@ -1,0 +1,234 @@
+<UserControl
+    x:Class="TradingPlatform.Presentation.Views.ToolsView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:local="using:TradingPlatform.Presentation.Views"
+    xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+    xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+    mc:Ignorable="d"
+    Background="Transparent">
+
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0"
+                Background="{ThemeResource DarkSurface}"
+                BorderBrush="{ThemeResource DarkAccent}"
+                BorderThickness="1"
+                CornerRadius="8"
+                Padding="20"
+                Margin="0,0,0,20">
+            <TextBlock Text="🔧 Trading Tools"
+                       FontSize="24"
+                       FontWeight="Bold"
+                       Foreground="{ThemeResource GoldAccent}"/>
+        </Border>
+
+        <!-- Tools Grid -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="300"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <!-- Tools List -->
+            <Border Grid.Column="0"
+                    Background="{ThemeResource DarkSurface}"
+                    BorderBrush="{ThemeResource DarkAccent}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+                <ListView x:Name="ToolsList"
+                          ItemsSource="{x:Bind ViewModel.AvailableTools}"
+                          SelectedItem="{x:Bind ViewModel.SelectedTool, Mode=TwoWay}"
+                          SelectionMode="Single"
+                          BorderBrush="{ThemeResource DarkAccent}"
+                          BorderThickness="1"
+                          CornerRadius="4"
+                          Background="{ThemeResource DarkSurface}">
+                    <ListView.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding}"
+                                       FontSize="14"
+                                       Foreground="{ThemeResource LightText}"
+                                       Padding="10,5"/>
+                        </DataTemplate>
+                    </ListView.ItemTemplate>
+                </ListView>
+            </Border>
+
+            <!-- Tool Content -->
+            <Border Grid.Column="1"
+                    Background="{ThemeResource DarkSurface}"
+                    BorderBrush="{ThemeResource DarkAccent}"
+                    BorderThickness="1"
+                    CornerRadius="8"
+                    Padding="20">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto"/>
+                        <RowDefinition Height="*"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- Tool Header -->
+                    <TextBlock Grid.Row="0"
+                               Text="{x:Bind ViewModel.SelectedTool}"
+                               FontSize="20"
+                               FontWeight="SemiBold"
+                               Foreground="{ThemeResource GoldAccent}"
+                               Margin="0,0,0,20"/>
+
+                    <!-- Calculator Tool -->
+                    <Grid Grid.Row="1"
+                          Visibility="{x:Bind ViewModel.SelectedTool, Converter={StaticResource StringToCalculatorVisibilityConverter}}">
+                        <Grid.RowDefinitions>
+                            <RowDefinition Height="Auto"/>
+                            <RowDefinition Height="*"/>
+                        </Grid.RowDefinitions>
+
+                        <!-- Display -->
+                        <Border Grid.Row="0"
+                                Background="{ThemeResource DarkAccent}"
+                                BorderBrush="{ThemeResource GoldAccent}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="20"
+                                Margin="0,0,0,20">
+                            <TextBox Text="{x:Bind ViewModel.CalculatorInput, Mode=TwoWay}"
+                                     FontSize="24"
+                                     FontFamily="Consolas"
+                                     IsReadOnly="True"
+                                     HorizontalAlignment="Right"
+                                     BorderBrush="Transparent"
+                                     Background="Transparent"
+                                     Foreground="{ThemeResource LightText}"/>
+                        </Border>
+
+                        <!-- Buttons -->
+                        <Grid Grid.Row="1">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                                <RowDefinition Height="*"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Row 1 -->
+                            <Button Grid.Row="0" Grid.Column="0" Content="C" Style="{StaticResource CalculatorButtonStyle}" Tag="C" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="0" Grid.Column="1" Content="(" Style="{StaticResource CalculatorButtonStyle}" Tag="(" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="0" Grid.Column="2" Content=")" Style="{StaticResource CalculatorButtonStyle}" Tag=")" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="0" Grid.Column="3" Content="÷" Style="{StaticResource CalculatorButtonStyle}" Tag="/" Click="CalculatorButton_Click"/>
+
+                            <!-- Row 2 -->
+                            <Button Grid.Row="1" Grid.Column="0" Content="7" Style="{StaticResource CalculatorButtonStyle}" Tag="7" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="1" Grid.Column="1" Content="8" Style="{StaticResource CalculatorButtonStyle}" Tag="8" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="1" Grid.Column="2" Content="9" Style="{StaticResource CalculatorButtonStyle}" Tag="9" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="1" Grid.Column="3" Content="×" Style="{StaticResource CalculatorButtonStyle}" Tag="*" Click="CalculatorButton_Click"/>
+
+                            <!-- Row 3 -->
+                            <Button Grid.Row="2" Grid.Column="0" Content="4" Style="{StaticResource CalculatorButtonStyle}" Tag="4" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="2" Grid.Column="1" Content="5" Style="{StaticResource CalculatorButtonStyle}" Tag="5" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="2" Grid.Column="2" Content="6" Style="{StaticResource CalculatorButtonStyle}" Tag="6" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="2" Grid.Column="3" Content="-" Style="{StaticResource CalculatorButtonStyle}" Tag="-" Click="CalculatorButton_Click"/>
+
+                            <!-- Row 4 -->
+                            <Button Grid.Row="3" Grid.Column="0" Content="1" Style="{StaticResource CalculatorButtonStyle}" Tag="1" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="3" Grid.Column="1" Content="2" Style="{StaticResource CalculatorButtonStyle}" Tag="2" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="3" Grid.Column="2" Content="3" Style="{StaticResource CalculatorButtonStyle}" Tag="3" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="3" Grid.Column="3" Content="+" Style="{StaticResource CalculatorButtonStyle}" Tag="+" Click="CalculatorButton_Click"/>
+
+                            <!-- Row 5 -->
+                            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="2" Content="0" Style="{StaticResource CalculatorButtonStyle}" Tag="0" Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="4" Grid.Column="2" Content="." Style="{StaticResource CalculatorButtonStyle}" Tag="." Click="CalculatorButton_Click"/>
+                            <Button Grid.Row="4" Grid.Column="3" Content="=" Style="{StaticResource CalculatorButtonStyle}" Tag="=" Click="CalculatorButton_Click"/>
+                        </Grid>
+                    </Grid>
+
+                    <!-- Currency Converter Tool -->
+                    <StackPanel Grid.Row="1"
+                                Visibility="{x:Bind ViewModel.SelectedTool, Converter={StaticResource StringToConverterVisibilityConverter}}">
+                        <TextBlock Text="💱 Currency Converter"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,20"/>
+                        
+                        <Grid>
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                                <RowDefinition Height="Auto"/>
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*"/>
+                                <ColumnDefinition Width="Auto"/>
+                                <ColumnDefinition Width="*"/>
+                            </Grid.ColumnDefinitions>
+
+                            <TextBlock Grid.Row="0" Grid.Column="0" Text="From Currency" FontSize="14" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <ComboBox Grid.Row="1" Grid.Column="0" ItemsSource="{x:Bind ViewModel.Symbols}" Margin="0,0,20,0"/>
+
+                            <TextBlock Grid.Row="1" Grid.Column="1" Text="⇄" FontSize="24" Foreground="{ThemeResource GoldAccent}" VerticalAlignment="Center"/>
+
+                            <TextBlock Grid.Row="0" Grid.Column="2" Text="To Currency" FontSize="14" Foreground="{ThemeResource LightText}" Margin="0,0,0,5"/>
+                            <ComboBox Grid.Row="1" Grid.Column="2" ItemsSource="{x:Bind ViewModel.Symbols}" Margin="20,0,0,0"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="0" Text="Amount" FontSize="14" Foreground="{ThemeResource LightText}" Margin="0,20,0,5"/>
+                            <TextBox Grid.Row="3" Grid.Column="0" PlaceholderText="Enter amount" Margin="0,0,20,0"/>
+
+                            <TextBlock Grid.Row="2" Grid.Column="2" Text="Converted Amount" FontSize="14" Foreground="{ThemeResource LightText}" Margin="20,20,0,5"/>
+                            <TextBox Grid.Row="3" Grid.Column="2" IsReadOnly="True" PlaceholderText="Result" Margin="20,0,0,0"/>
+
+                            <Button Grid.Row="4" Grid.Column="0" Grid.ColumnSpan="3"
+                                    Content="🔄 Convert"
+                                    Style="{StaticResource PrimaryButtonStyle}"
+                                    Command="{x:Bind ViewModel.ConvertCurrencyCommand}"
+                                    HorizontalAlignment="Center"
+                                    Margin="0,20,0,0"/>
+                        </Grid>
+                    </StackPanel>
+
+                    <!-- Economic Calendar Tool -->
+                    <StackPanel Grid.Row="1"
+                                Visibility="{x:Bind ViewModel.SelectedTool, Converter={StaticResource StringToCalendarVisibilityConverter}}">
+                        <TextBlock Text="📅 Economic Calendar"
+                                   FontSize="18"
+                                   FontWeight="SemiBold"
+                                   Foreground="{ThemeResource LightText}"
+                                   Margin="0,0,0,20"/>
+                        
+                        <Border Background="{ThemeResource DarkAccent}"
+                                BorderBrush="{ThemeResource GoldAccent}"
+                                BorderThickness="1"
+                                CornerRadius="8"
+                                Padding="20">
+                            <TextBlock Text="Economic calendar data would be displayed here. This is a placeholder for the economic events and news impact visualization."
+                                       Foreground="{ThemeResource LightText}"
+                                       TextWrapping="Wrap"
+                                       TextAlignment="Center"/>
+                        </Border>
+
+                        <Button Content="🔗 Open Economic Calendar"
+                                Style="{StaticResource SecondaryButtonStyle}"
+                                Command="{x:Bind ViewModel.OpenEconomicCalendarCommand}"
+                                HorizontalAlignment="Center"
+                                Margin="0,20,0,0"/>
+                    </StackPanel>
+                </Grid>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,71 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:TradingPlatform.Resources.Styles">
+
+    <!-- Navigation View Style -->
+    <Style x:Key="CustomNavigationViewStyle" TargetType="NavigationView">
+        <Setter Property="PaneBackground" Value="{ThemeResource DarkSurface}"/>
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+        <Setter Property="SelectedForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="HoverForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="ItemBackground" Value="Transparent"/>
+        <Setter Property="SelectedItemBackground" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="ItemForeground" Value="{ThemeResource LightText}"/>
+        <Setter Property="ItemSelectedForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="ItemHoverForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="ItemPointerForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="SeparatorForeground" Value="{ThemeResource DarkAccent}"/>
+    </Style>
+
+    <!-- Tab View Style -->
+    <Style x:Key="CustomTabViewStyle" TargetType="TabView">
+        <Setter Property="Background" Value="{ThemeResource DarkSurface}"/>
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+        <Setter Property="TabBackground" Value="Transparent"/>
+        <Setter Property="SelectedTabBackground" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="TabForeground" Value="{ThemeResource LightText}"/>
+        <Setter Property="SelectedTabForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="TabBorderBrush" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="TabBorderThickness" Value="1"/>
+    </Style>
+
+    <!-- NavigationTabView Custom Style -->
+    <Style x:Key="NavigationTabViewItemStyle" TargetType="NavigationViewItem">
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+        <Setter Property="Background" Value="Transparent"/>
+        <Setter Property="Template">
+            <Setter.Value>
+                <ControlTemplate TargetType="NavigationViewItem">
+                    <Grid x:Name="LayoutRoot"
+                          Height="40"
+                          Background="{TemplateBinding Background}"
+                          CornerRadius="4"
+                          Margin="4,2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="40"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+                        <ContentPresenter Grid.Column="0"
+                                        HorizontalAlignment="Center"
+                                        VerticalAlignment="Center"
+                                        Foreground="{TemplateBinding Foreground}"/>
+                        <ContentPresenter Grid.Column="1"
+                                        Margin="12,0,12,0"
+                                        VerticalAlignment="Center"
+                                        Foreground="{TemplateBinding Foreground}"/>
+                    </Grid>
+                    <ControlTemplate.Triggers>
+                        <Trigger Property="IsSelected" Value="True">
+                            <Setter TargetName="LayoutRoot" Property="Background" Value="{ThemeResource DarkAccent}"/>
+                            <Setter Property="Foreground" Value="{ThemeResource GoldAccent}"/>
+                        </Trigger>
+                        <Trigger Property="IsPointerOver" Value="True">
+                            <Setter TargetName="LayoutRoot" Property="Background" Value="{ThemeResource DarkAccent}"/>
+                        </Trigger>
+                    </ControlTemplate.Triggers>
+                </ControlTemplate>
+            </Setter.Value>
+        </Setter>
+    </Style>
+
+</ResourceDictionary>

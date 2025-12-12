@@ -1,0 +1,66 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:local="using:TradingPlatform.Resources.Styles"
+                    xmlns:conv="using:TradingPlatform.Resources.Converters">
+
+    <!-- Value Converters -->
+    <conv:BoolToToggleTextConverter x:Key="BoolToToggleTextConverter"/>
+    <conv:DecimalToPriceStringConverter x:Key="DecimalToPriceStringConverter"/>
+    <conv:DecimalToSpreadStringConverter x:Key="DecimalToSpreadStringConverter"/>
+    <conv:IntToStringConverter x:Key="IntToStringConverter"/>
+    <conv:DecimalToCurrencyStringConverter x:Key="DecimalToCurrencyStringConverter"/>
+    <conv:NullToBoolConverter x:Key="NullToBoolConverter"/>
+    <conv:NullToVisibilityConverter x:Key="NullToVisibilityConverter"/>
+    <conv:BoolToVisibilityConverter x:Key="BoolToVisibilityConverter"/>
+    <conv:BoolToResultConverter x:Key="BoolToResultConverter"/>
+    <conv:BoolToEnabledColorConverter x:Key="BoolToEnabledColorConverter"/>
+    <conv:BoolToEnabledTextConverter x:Key="BoolToEnabledTextConverter"/>
+    <conv:BoolToSuccessColorConverter x:Key="BoolToSuccessColorConverter"/>
+    <conv:BoolToYesNoConverter x:Key="BoolToYesNoConverter"/>
+    <conv:DecimalToColorConverter x:Key="DecimalToColorConverter"/>
+    <conv:DecimalToRiskColorConverter x:Key="DecimalToRiskColorConverter"/>
+    <conv:SignalTypeToColorConverter x:Key="SignalTypeToColorConverter"/>
+    <conv:StrategyTypeToColorConverter x:Key="StrategyTypeToColorConverter"/>
+    <conv:JournalEntryTypeToColorConverter x:Key="JournalEntryTypeToColorConverter"/>
+    <conv:NullableToStringConverter x:Key="NullableToStringConverter"/>
+    <conv:BoolToLockTextConverter x:Key="BoolToLockTextConverter"/>
+    <conv:DateTimeToStringConverter x:Key="DateTimeToStringConverter"/>
+    <conv:StringToCalculatorVisibilityConverter x:Key="StringToCalculatorVisibilityConverter"/>
+    <conv:StringToConverterVisibilityConverter x:Key="StringToConverterVisibilityConverter"/>
+    <conv:StringToCalendarVisibilityConverter x:Key="StringToCalendarVisibilityConverter"/>
+
+    <!-- TextBox Styles -->
+    <Style x:Key="CustomTextBoxStyle" TargetType="TextBox">
+        <Setter Property="Background" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource DarkSurface}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="Padding" Value="8,4"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+
+    <!-- ComboBox Styles -->
+    <Style x:Key="CustomComboBoxStyle" TargetType="ComboBox">
+        <Setter Property="Background" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource DarkSurface}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+        <Setter Property="CornerRadius" Value="4"/>
+    </Style>
+
+    <!-- Slider Styles -->
+    <Style x:Key="CustomSliderStyle" TargetType="Slider">
+        <Setter Property="Background" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="Foreground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="BorderBrush" Value="{ThemeResource DarkSurface}"/>
+        <Setter Property="BorderThickness" Value="1"/>
+    </Style>
+
+    <!-- ToggleSwitch Styles -->
+    <Style x:Key="CustomToggleSwitchStyle" TargetType="ToggleSwitch">
+        <Setter Property="OnForeground" Value="{ThemeResource GoldAccent}"/>
+        <Setter Property="OffForeground" Value="{ThemeResource DarkAccent}"/>
+        <Setter Property="Foreground" Value="{ThemeResource LightText}"/>
+    </Style>
+
+</ResourceDictionary>
