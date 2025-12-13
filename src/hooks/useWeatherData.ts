@@ -1,20 +1,21 @@
 import { useState, useEffect, useCallback } from 'react'
-import axios from 'axios'
 import { WeatherData } from '@/types'
+import { apiClient } from '@/utils/apiClient'
+import { normalizeApiError } from '@/utils/apiError'
+import { getCachedValue, lastKeyStorage, setCachedValue } from '@/utils/cache'
 
 interface UseWeatherDataOptions {
   autoRefresh?: boolean
   refreshInterval?: number
+  cacheTTL?: number
   onError?: (error: Error) => void
 }
 
-export function useWeatherData(
-  icao: string | null,
-  options: UseWeatherDataOptions = {}
-) {
+export function useWeatherData(icao: string | null, options: UseWeatherDataOptions = {}) {
   const {
     autoRefresh = true,
     refreshInterval = 60000, // 60 seconds
+    cacheTTL = 60000,
     onError,
   } = options
 
@@ -22,9 +23,17 @@ export function useWeatherData(
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<Error | null>(null)
 
+  const cacheKey = icao ? `weather:${icao}` : null
+
   const fetchWeather = useCallback(async () => {
-    if (!icao) {
+    if (!icao || !cacheKey) {
       setData(null)
+      return
+    }
+
+    const cached = getCachedValue<WeatherData>(cacheKey)
+    if (cached) {
+      setData(cached)
       return
     }
 
@@ -32,19 +41,26 @@ export function useWeatherData(
       setLoading(true)
       setError(null)
 
-      const response = await axios.get(`/api/weather/${icao}`, {
+      const response = await apiClient.get(`/api/weather/${icao}`, {
         timeout: 10000,
       })
 
       setData(response.data)
+      setCachedValue(cacheKey, response.data, cacheTTL)
+      lastKeyStorage.set('weather', cacheKey)
     } catch (err) {
-      const error = err instanceof Error ? err : new Error('Failed to fetch weather data')
-      setError(error)
-      onError?.(error)
+      const normalized = normalizeApiError(err, 'Failed to fetch weather data')
+      setError(normalized)
+      onError?.(normalized)
+
+      const stale = getCachedValue<WeatherData>(cacheKey, { allowExpired: true })
+      if (stale) {
+        setData(stale)
+      }
     } finally {
       setLoading(false)
     }
-  }, [icao, onError])
+  }, [icao, cacheKey, cacheTTL, onError])
 
   useEffect(() => {
     fetchWeather()

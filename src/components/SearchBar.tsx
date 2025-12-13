@@ -1,7 +1,8 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react'
-import axios from 'axios'
 import { AirportData } from '@/types'
 import { useAirportContext } from '@/contexts/AirportContext'
+import { apiClient } from '@/utils/apiClient'
+import { isValidIcaoCode, normalizeIcaoCode } from '@/utils/airport'
 
 interface SearchBarProps {
   onAirportSelect?: (airport: AirportData) => void
@@ -18,11 +19,6 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
   const suggestionsRef = useRef<HTMLDivElement>(null)
   const { recentAirports, addRecentAirport } = useAirportContext()
 
-  // Validate ICAO code format (4 alphanumeric characters)
-  const isValidICAO = (code: string): boolean => {
-    return /^[A-Z0-9]{4}$/.test(code.toUpperCase())
-  }
-
   // Fetch airport suggestions
   const fetchSuggestions = useCallback(async (query: string) => {
     if (query.length < 1) {
@@ -35,7 +31,7 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
       setIsLoadingSuggestions(true)
       setError(null)
 
-      const response = await axios.get('/api/airports/search', {
+      const response = await apiClient.get('/api/airports/search', {
         params: { q: query },
         timeout: 5000,
       })
@@ -99,7 +95,7 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
       const { latitude, longitude } = position.coords
 
       // Fetch airport at current location
-      const response = await axios.get('/api/airport/nearest', {
+      const response = await apiClient.get('/api/airport/nearest', {
         params: { latitude, longitude },
         timeout: 5000,
       })
@@ -107,7 +103,8 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
       const airport: AirportData = response.data
       handleSelectAirport(airport)
     } catch (err) {
-      if (err instanceof GeolocationPositionError) {
+      const code = (err as { code?: number })?.code
+      if (typeof code === 'number') {
         setError('Unable to access your location. Please check browser permissions.')
       } else {
         setError('Failed to find airport at your location')
@@ -120,9 +117,9 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
 
-    const upperInput = input.toUpperCase()
+    const upperInput = normalizeIcaoCode(input)
 
-    if (!isValidICAO(upperInput)) {
+    if (!isValidIcaoCode(upperInput)) {
       setError('ICAO code must be 4 alphanumeric characters (e.g., KJFK)')
       return
     }
@@ -131,7 +128,7 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
       setIsValidating(true)
       setError(null)
 
-      const response = await axios.get(`/api/airport/${upperInput}`)
+      const response = await apiClient.get(`/api/airport/${upperInput}`)
       const airport: AirportData = response.data
       handleSelectAirport(airport)
     } catch (err) {
@@ -151,7 +148,7 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
               type="text"
               value={input}
               onChange={(e) => {
-                setInput(e.target.value.toUpperCase())
+                setInput(normalizeIcaoCode(e.target.value))
                 setIsOpen(true)
                 setError(null)
               }}
@@ -164,7 +161,7 @@ export function SearchBar({ onAirportSelect }: SearchBarProps) {
               aria-expanded={isOpen}
               maxLength={4}
             />
-            {input && !isValidICAO(input) && input.length >= 4 && (
+            {input && !isValidIcaoCode(input) && input.length >= 4 && (
               <div className="absolute right-3 top-1/2 transform -translate-y-1/2">
                 <span className="text-red-500 text-lg">⚠️</span>
               </div>
