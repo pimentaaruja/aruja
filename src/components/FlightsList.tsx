@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react'
-import { Flight, FilterState } from '@/types'
+import { Flight } from '@/types'
 
 interface FlightsListProps {
   flights: Flight[]

@@ -1,15 +1,17 @@
+/// <reference types="vite/client" />
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from './App'
 import '@/styles/index.css'
 
-// Suppress console warnings in development (after warnings are fixed, remove this)
+// Suppress console warnings in production
 if (import.meta.env.PROD) {
-  console.log = (...args) => {
-    if (args[0]?.includes?.('React.')) {
+  const originalLog = console.log
+  console.log = (...args: unknown[]) => {
+    if (typeof args[0] === 'string' && args[0].includes('React.')) {
       return
     }
-    console.log(...args)
+    originalLog(...args)
   }
 }
 
