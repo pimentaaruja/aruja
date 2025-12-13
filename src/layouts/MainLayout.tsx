@@ -1,5 +1,7 @@
 import React, { ReactNode } from 'react'
 import { TabNavigation } from '@/components/TabNavigation'
+import { OfflineBanner } from '@/components/OfflineBanner'
+import { InstallPrompt } from '@/components/InstallPrompt'
 
 interface MainLayoutProps {
   children: ReactNode
@@ -18,11 +20,12 @@ export function MainLayout({
       <header className="bg-gradient-to-r from-aviation-darkblue to-aviation-darkblue text-white p-4 md:p-6 shadow-md">
         <div className="container mx-auto">
           <h1 className="text-2xl md:text-3xl font-bold">AeroTrack</h1>
-          <p className="text-blue-100 text-sm md:text-base mt-1">
-            Real-time Aviation Monitor
-          </p>
+          <p className="text-blue-100 text-sm md:text-base mt-1">Real-time Aviation Monitor</p>
         </div>
       </header>
+
+      <OfflineBanner />
+      <InstallPrompt />
 
       {/* Navigation Tabs */}
       <TabNavigation />
